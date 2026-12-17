@@ -2,6 +2,23 @@
 
 Made by **Rehan Jamal** — IT Manager, Dubai · 📧 rehanjamal88@gmail.com · [About me](ABOUT-ME.md)
 
+A local AI assistant I built for my daily work as an IT Manager (450+ users): it answers and acts on the PC,
+runs an **IT help desk with e-mail tickets**, tracks **laptops and other assets**, monitors the network,
+helps with remote support, Microsoft 365 / Intune, and follows the markets. The AI brain runs on my own GPU.
+
+## Screenshots
+*(demo data — names and tickets below are examples, not real company data)*
+
+| IT Help Desk — tickets with priority and SLA | Ticket board (drag & drop) |
+|---|---|
+| ![Help desk](docs/images/helpdesk.png) | ![Ticket board](docs/images/ticket-board.png) |
+| **Asset inventory — laptops, desktops, printers** | **Chat — SuperAI uses its tools (example conversation)** |
+| ![Inventory](docs/images/inventory.png) | ![Chat](docs/images/chat.png) |
+
+## Built with
+Python · PySide6 (Qt) · SQLite · Ollama (local LLMs: Qwen) · Whisper (speech) · Outlook / Microsoft Graph ·
+MetaTrader 5 · PyInstaller / Inno Setup — designed and built by me together with AI coding assistants.
+
 Built for: Intel Core Ultra 9 • 64 GB RAM • RTX 5070 Ti (16 GB) • everything stored in `D:\SuperAI`
 
 ## What it can do
