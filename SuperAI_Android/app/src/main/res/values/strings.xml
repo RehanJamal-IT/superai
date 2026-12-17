@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">SuperAI</string>
+    <string name="widget_desc">EUR/USD and Gold: 5m-1d up/down, news count and a hint</string>
+</resources>

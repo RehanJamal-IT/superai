@@ -1,0 +1,773 @@
+{
+ "brand": "PrintHub",
+ "tagline": "Print anything, anytime",
+ "description": "Printing, embroidery, gifts and photo studio in Dubai and Sharjah - open 24/7.",
+ "lang": "en",
+ "style": "corporate",
+ "whatsapp": "+971501234567",
+ "search": "Search printing, gifts, photos...",
+ "topbar": {
+  "phone": "800 7746",
+  "text": "12 branches · open 24/7",
+  "link": "locations",
+  "whatsapp": "+971501234567"
+ },
+ "float": {
+  "location": "locations",
+  "phone": "800 7746"
+ },
+ "menu": [
+  {
+   "title": "Home",
+   "slug": "index"
+  },
+  {
+   "title": "Services",
+   "mega": "auto",
+   "slug": "services",
+   "mega_built": [
+    {
+     "title": "Printing",
+     "items": [
+      {
+       "title": "Business cards",
+       "slug": "service-business-cards"
+      },
+      {
+       "title": "Flyers & leaflets",
+       "slug": "service-flyers-leaflets"
+      },
+      {
+       "title": "Stickers & labels",
+       "slug": "service-stickers-labels"
+      }
+     ]
+    },
+    {
+     "title": "Signage",
+     "items": [
+      {
+       "title": "Roll-up banners",
+       "slug": "service-roll-up-banners"
+      }
+     ]
+    },
+    {
+     "title": "Fabric",
+     "items": [
+      {
+       "title": "Embroidered polo shirts",
+       "slug": "service-embroidered-polo-shirts"
+      },
+      {
+       "title": "Custom hoodies",
+       "slug": "service-custom-hoodies"
+      }
+     ]
+    },
+    {
+     "title": "Gifts",
+     "items": [
+      {
+       "title": "Printed mugs",
+       "slug": "service-printed-mugs"
+      }
+     ]
+    },
+    {
+     "title": "Photo studio",
+     "items": [
+      {
+       "title": "Passport photos",
+       "slug": "service-passport-photos"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "About",
+   "slug": "about"
+  },
+  {
+   "title": "Locations",
+   "slug": "locations"
+  },
+  {
+   "title": "Contact",
+   "slug": "contact"
+  }
+ ],
+ "nav_cta": {
+  "text": "Order on WhatsApp",
+  "link": "https://wa.me/971501234567"
+ },
+ "pages": [
+  {
+   "slug": "index",
+   "title": "Home",
+   "sections": [
+    {
+     "type": "slider_img",
+     "slides": [
+      {
+       "image": "assets/slide0.jpg",
+       "title": "Business cards in 1 hour",
+       "subtitle": "Premium paper, same-day pickup at 12 branches.",
+       "cta": "Order now",
+       "link": "service-business-cards"
+      },
+      {
+       "image": "assets/slide1.jpg",
+       "title": "Your logo, embroidered",
+       "subtitle": "Polo shirts, caps and hoodies for teams.",
+       "cta": "See fabric printing",
+       "link": "services"
+      },
+      {
+       "image": "assets/slide2.jpg",
+       "title": "Passport photos in 5 minutes",
+       "subtitle": "Walk in any time - open 24/7.",
+       "cta": "Find a branch",
+       "link": "locations"
+      }
+     ]
+    },
+    {
+     "type": "statcards",
+     "items": [
+      {
+       "icon": "🏆",
+       "value": "2005",
+       "label": "Since",
+       "text": "Serving the UAE"
+      },
+      {
+       "icon": "🏬",
+       "value": "12",
+       "label": "Branches",
+       "text": "Dubai & Sharjah"
+      },
+      {
+       "icon": "🕘",
+       "value": "24/7",
+       "label": "Print anytime",
+       "text": "Every day"
+      }
+     ]
+    },
+    {
+     "type": "promo",
+     "icon": "🎁",
+     "label": "This month",
+     "title": "Free design check on every order",
+     "text": "Send your file - we check size, colours and bleed before printing.",
+     "cta": "Send my file",
+     "link": "contact"
+    },
+    {
+     "type": "tiles",
+     "title": "A one-stop shop for all your printing needs",
+     "highlight": "all your printing needs",
+     "items": [
+      {
+       "title": "Digital printing",
+       "text": "Cards, flyers, booklets",
+       "icon": "🖨",
+       "link": "services"
+      },
+      {
+       "title": "Fabric & embroidery",
+       "text": "Shirts, caps, hoodies",
+       "icon": "🧵",
+       "link": "services"
+      },
+      {
+       "title": "Custom gifts",
+       "text": "Mugs, bottles, engraving",
+       "icon": "🎁",
+       "link": "services"
+      },
+      {
+       "title": "Photo studio",
+       "text": "Passport, family, retouch",
+       "icon": "📷",
+       "link": "services"
+      }
+     ]
+    },
+    {
+     "type": "catalog",
+     "title": "Popular services",
+     "highlight": "services",
+     "limit": 8,
+     "all_link": "services",
+     "all_text": "All services",
+     "items": [
+      {
+       "title": "Business cards",
+       "category": "Printing",
+       "icon": "🪪",
+       "short": "Business cards made fast and right - pick up at any branch.",
+       "description": [
+        "Our business cards are produced in-house so you get them quickly and in the quality you expect."
+       ],
+       "features": [
+        "Same-day options",
+        "Design check included",
+        "Pick up or delivery"
+       ],
+       "options": [
+        {
+         "name": "Turnaround",
+         "value": "Same day / next day"
+        }
+       ],
+       "faq": [
+        {
+         "q": "Can you design it for me?",
+         "a": "Yes, our designers can prepare the file."
+        }
+       ],
+       "slug": "business-cards"
+      },
+      {
+       "title": "Flyers & leaflets",
+       "category": "Printing",
+       "icon": "📄",
+       "short": "Flyers & leaflets made fast and right - pick up at any branch.",
+       "description": [
+        "Our flyers & leaflets are produced in-house so you get them quickly and in the quality you expect."
+       ],
+       "features": [
+        "Same-day options",
+        "Design check included",
+        "Pick up or delivery"
+       ],
+       "options": [
+        {
+         "name": "Turnaround",
+         "value": "Same day / next day"
+        }
+       ],
+       "faq": [
+        {
+         "q": "Can you design it for me?",
+         "a": "Yes, our designers can prepare the file."
+        }
+       ],
+       "slug": "flyers-leaflets"
+      },
+      {
+       "title": "Roll-up banners",
+       "category": "Signage",
+       "icon": "🏳",
+       "short": "Roll-up banners made fast and right - pick up at any branch.",
+       "description": [
+        "Our roll-up banners are produced in-house so you get them quickly and in the quality you expect."
+       ],
+       "features": [
+        "Same-day options",
+        "Design check included",
+        "Pick up or delivery"
+       ],
+       "options": [
+        {
+         "name": "Turnaround",
+         "value": "Same day / next day"
+        }
+       ],
+       "faq": [
+        {
+         "q": "Can you design it for me?",
+         "a": "Yes, our designers can prepare the file."
+        }
+       ],
+       "slug": "roll-up-banners"
+      },
+      {
+       "title": "Stickers & labels",
+       "category": "Printing",
+       "icon": "🏷",
+       "short": "Stickers & labels made fast and right - pick up at any branch.",
+       "description": [
+        "Our stickers & labels are produced in-house so you get them quickly and in the quality you expect."
+       ],
+       "features": [
+        "Same-day options",
+        "Design check included",
+        "Pick up or delivery"
+       ],
+       "options": [
+        {
+         "name": "Turnaround",
+         "value": "Same day / next day"
+        }
+       ],
+       "faq": [
+        {
+         "q": "Can you design it for me?",
+         "a": "Yes, our designers can prepare the file."
+        }
+       ],
+       "slug": "stickers-labels"
+      },
+      {
+       "title": "Embroidered polo shirts",
+       "category": "Fabric",
+       "icon": "👕",
+       "short": "Embroidered polo shirts made fast and right - pick up at any branch.",
+       "description": [
+        "Our embroidered polo shirts are produced in-house so you get them quickly and in the quality you expect."
+       ],
+       "features": [
+        "Same-day options",
+        "Design check included",
+        "Pick up or delivery"
+       ],
+       "options": [
+        {
+         "name": "Turnaround",
+         "value": "Same day / next day"
+        }
+       ],
+       "faq": [
+        {
+         "q": "Can you design it for me?",
+         "a": "Yes, our designers can prepare the file."
+        }
+       ],
+       "slug": "embroidered-polo-shirts"
+      },
+      {
+       "title": "Custom hoodies",
+       "category": "Fabric",
+       "icon": "🧥",
+       "short": "Custom hoodies made fast and right - pick up at any branch.",
+       "description": [
+        "Our custom hoodies are produced in-house so you get them quickly and in the quality you expect."
+       ],
+       "features": [
+        "Same-day options",
+        "Design check included",
+        "Pick up or delivery"
+       ],
+       "options": [
+        {
+         "name": "Turnaround",
+         "value": "Same day / next day"
+        }
+       ],
+       "faq": [
+        {
+         "q": "Can you design it for me?",
+         "a": "Yes, our designers can prepare the file."
+        }
+       ],
+       "slug": "custom-hoodies"
+      },
+      {
+       "title": "Printed mugs",
+       "category": "Gifts",
+       "icon": "☕",
+       "short": "Printed mugs made fast and right - pick up at any branch.",
+       "description": [
+        "Our printed mugs are produced in-house so you get them quickly and in the quality you expect."
+       ],
+       "features": [
+        "Same-day options",
+        "Design check included",
+        "Pick up or delivery"
+       ],
+       "options": [
+        {
+         "name": "Turnaround",
+         "value": "Same day / next day"
+        }
+       ],
+       "faq": [
+        {
+         "q": "Can you design it for me?",
+         "a": "Yes, our designers can prepare the file."
+        }
+       ],
+       "slug": "printed-mugs"
+      },
+      {
+       "title": "Passport photos",
+       "category": "Photo studio",
+       "icon": "📸",
+       "short": "Passport photos made fast and right - pick up at any branch.",
+       "description": [
+        "Our passport photos are produced in-house so you get them quickly and in the quality you expect."
+       ],
+       "features": [
+        "Same-day options",
+        "Design check included",
+        "Pick up or delivery"
+       ],
+       "options": [
+        {
+         "name": "Turnaround",
+         "value": "Same day / next day"
+        }
+       ],
+       "faq": [
+        {
+         "q": "Can you design it for me?",
+         "a": "Yes, our designers can prepare the file."
+        }
+       ],
+       "slug": "passport-photos"
+      }
+     ]
+    },
+    {
+     "type": "banners",
+     "items": [
+      {
+       "title": "Team uniforms",
+       "text": "Embroidered polos for your staff",
+       "cta": "Get a quote",
+       "link": "contact"
+      },
+      {
+       "title": "Corporate gifts",
+       "text": "Branded mugs, pens and bottles",
+       "cta": "Explore",
+       "link": "services"
+      }
+     ]
+    },
+    {
+     "type": "mapblock",
+     "title": "Think print, think PrintHub",
+     "text": "12 branches across Dubai and Sharjah - one is always near you.",
+     "address": "Al Barsha 1, near Mall of the Emirates, Dubai",
+     "buttons": [
+      {
+       "text": "Find a branch",
+       "link": "locations"
+      },
+      {
+       "text": "Chat on WhatsApp",
+       "link": "https://wa.me/971501234567"
+      }
+     ]
+    },
+    {
+     "type": "contact",
+     "title": "Send us your file",
+     "subtitle": "We reply within the hour.",
+     "phone": "800 7746"
+    }
+   ]
+  },
+  {
+   "slug": "services",
+   "title": "Services",
+   "sections": [
+    {
+     "type": "pagehead",
+     "crumb": "Services",
+     "title": "All services",
+     "subtitle": "Printing, fabric, gifts and photos."
+    },
+    {
+     "type": "catalog",
+     "title": "",
+     "items": [
+      {
+       "title": "Business cards",
+       "category": "Printing",
+       "icon": "🪪",
+       "short": "Business cards made fast and right - pick up at any branch.",
+       "description": [
+        "Our business cards are produced in-house so you get them quickly and in the quality you expect."
+       ],
+       "features": [
+        "Same-day options",
+        "Design check included",
+        "Pick up or delivery"
+       ],
+       "options": [
+        {
+         "name": "Turnaround",
+         "value": "Same day / next day"
+        }
+       ],
+       "faq": [
+        {
+         "q": "Can you design it for me?",
+         "a": "Yes, our designers can prepare the file."
+        }
+       ],
+       "slug": "business-cards"
+      },
+      {
+       "title": "Flyers & leaflets",
+       "category": "Printing",
+       "icon": "📄",
+       "short": "Flyers & leaflets made fast and right - pick up at any branch.",
+       "description": [
+        "Our flyers & leaflets are produced in-house so you get them quickly and in the quality you expect."
+       ],
+       "features": [
+        "Same-day options",
+        "Design check included",
+        "Pick up or delivery"
+       ],
+       "options": [
+        {
+         "name": "Turnaround",
+         "value": "Same day / next day"
+        }
+       ],
+       "faq": [
+        {
+         "q": "Can you design it for me?",
+         "a": "Yes, our designers can prepare the file."
+        }
+       ],
+       "slug": "flyers-leaflets"
+      },
+      {
+       "title": "Roll-up banners",
+       "category": "Signage",
+       "icon": "🏳",
+       "short": "Roll-up banners made fast and right - pick up at any branch.",
+       "description": [
+        "Our roll-up banners are produced in-house so you get them quickly and in the quality you expect."
+       ],
+       "features": [
+        "Same-day options",
+        "Design check included",
+        "Pick up or delivery"
+       ],
+       "options": [
+        {
+         "name": "Turnaround",
+         "value": "Same day / next day"
+        }
+       ],
+       "faq": [
+        {
+         "q": "Can you design it for me?",
+         "a": "Yes, our designers can prepare the file."
+        }
+       ],
+       "slug": "roll-up-banners"
+      },
+      {
+       "title": "Stickers & labels",
+       "category": "Printing",
+       "icon": "🏷",
+       "short": "Stickers & labels made fast and right - pick up at any branch.",
+       "description": [
+        "Our stickers & labels are produced in-house so you get them quickly and in the quality you expect."
+       ],
+       "features": [
+        "Same-day options",
+        "Design check included",
+        "Pick up or delivery"
+       ],
+       "options": [
+        {
+         "name": "Turnaround",
+         "value": "Same day / next day"
+        }
+       ],
+       "faq": [
+        {
+         "q": "Can you design it for me?",
+         "a": "Yes, our designers can prepare the file."
+        }
+       ],
+       "slug": "stickers-labels"
+      },
+      {
+       "title": "Embroidered polo shirts",
+       "category": "Fabric",
+       "icon": "👕",
+       "short": "Embroidered polo shirts made fast and right - pick up at any branch.",
+       "description": [
+        "Our embroidered polo shirts are produced in-house so you get them quickly and in the quality you expect."
+       ],
+       "features": [
+        "Same-day options",
+        "Design check included",
+        "Pick up or delivery"
+       ],
+       "options": [
+        {
+         "name": "Turnaround",
+         "value": "Same day / next day"
+        }
+       ],
+       "faq": [
+        {
+         "q": "Can you design it for me?",
+         "a": "Yes, our designers can prepare the file."
+        }
+       ],
+       "slug": "embroidered-polo-shirts"
+      },
+      {
+       "title": "Custom hoodies",
+       "category": "Fabric",
+       "icon": "🧥",
+       "short": "Custom hoodies made fast and right - pick up at any branch.",
+       "description": [
+        "Our custom hoodies are produced in-house so you get them quickly and in the quality you expect."
+       ],
+       "features": [
+        "Same-day options",
+        "Design check included",
+        "Pick up or delivery"
+       ],
+       "options": [
+        {
+         "name": "Turnaround",
+         "value": "Same day / next day"
+        }
+       ],
+       "faq": [
+        {
+         "q": "Can you design it for me?",
+         "a": "Yes, our designers can prepare the file."
+        }
+       ],
+       "slug": "custom-hoodies"
+      },
+      {
+       "title": "Printed mugs",
+       "category": "Gifts",
+       "icon": "☕",
+       "short": "Printed mugs made fast and right - pick up at any branch.",
+       "description": [
+        "Our printed mugs are produced in-house so you get them quickly and in the quality you expect."
+       ],
+       "features": [
+        "Same-day options",
+        "Design check included",
+        "Pick up or delivery"
+       ],
+       "options": [
+        {
+         "name": "Turnaround",
+         "value": "Same day / next day"
+        }
+       ],
+       "faq": [
+        {
+         "q": "Can you design it for me?",
+         "a": "Yes, our designers can prepare the file."
+        }
+       ],
+       "slug": "printed-mugs"
+      },
+      {
+       "title": "Passport photos",
+       "category": "Photo studio",
+       "icon": "📸",
+       "short": "Passport photos made fast and right - pick up at any branch.",
+       "description": [
+        "Our passport photos are produced in-house so you get them quickly and in the quality you expect."
+       ],
+       "features": [
+        "Same-day options",
+        "Design check included",
+        "Pick up or delivery"
+       ],
+       "options": [
+        {
+         "name": "Turnaround",
+         "value": "Same day / next day"
+        }
+       ],
+       "faq": [
+        {
+         "q": "Can you design it for me?",
+         "a": "Yes, our designers can prepare the file."
+        }
+       ],
+       "slug": "passport-photos"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "about",
+   "title": "About",
+   "sections": [
+    {
+     "type": "pagehead",
+     "crumb": "About",
+     "title": "About PrintHub"
+    },
+    {
+     "type": "about",
+     "title": "Since 2005",
+     "text": [
+      "PrintHub started in 2005 with one shop in Deira."
+     ],
+     "id": "about"
+    }
+   ]
+  },
+  {
+   "slug": "locations",
+   "title": "Locations",
+   "sections": [
+    {
+     "type": "pagehead",
+     "crumb": "Locations",
+     "title": "Our branches"
+    },
+    {
+     "type": "branches",
+     "title": "Find your nearest branch",
+     "items": [
+      {
+       "name": "Al Barsha",
+       "city": "Dubai",
+       "address": "Al Barsha 1, near Mall of the Emirates",
+       "hours": "Open 24/7",
+       "phone": "800 7746"
+      },
+      {
+       "name": "Deira",
+       "city": "Dubai",
+       "address": "Al Rigga Street",
+       "hours": "Open 24/7"
+      },
+      {
+       "name": "Sharjah",
+       "city": "Sharjah",
+       "address": "Al Majaz 2",
+       "hours": "Open 24/7"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "contact",
+   "title": "Contact",
+   "sections": [
+    {
+     "type": "pagehead",
+     "crumb": "Contact",
+     "title": "Contact us"
+    },
+    {
+     "type": "contact",
+     "title": "Write to us",
+     "phone": "800 7746"
+    }
+   ]
+  }
+ ],
+ "_quote_page": ""
+}

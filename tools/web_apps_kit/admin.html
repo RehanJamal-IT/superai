@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin panel</title>
+<style>
+:root{--bg:#0f1420;--bg2:#161c2b;--card:#1b2234;--line:#2a3350;--fg:#e8ecf5;--mut:#9aa6bd;--acc:#4f7cff;--ok:#2fb36d;--bad:#e5484d;--warn:#f0a020}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--acc)}button,input,select,textarea{font:inherit}
+.btn{padding:9px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;font-weight:600}
+.btn:hover{border-color:var(--acc)}.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}.btn.bad{color:var(--bad)}
+input,select,textarea{width:100%;padding:9px 11px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+textarea{min-height:110px}label{display:block;font-weight:600;font-size:.88rem;margin:10px 0 4px;color:var(--mut)}
+#login{max-width:380px;margin:12vh auto;background:var(--card);padding:28px;border-radius:14px;border:1px solid var(--line)}
+#app{display:none;min-height:100vh;grid-template-columns:240px 1fr}
+aside{background:var(--bg2);border-right:1px solid var(--line);padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto}
+aside h1{font-size:1.05rem;margin:0 8px 16px}aside a{display:flex;justify-content:space-between;padding:9px 10px;border-radius:8px;color:var(--fg);text-decoration:none}
+aside a.on,aside a:hover{background:var(--card)}.badge{background:var(--acc);color:#fff;border-radius:999px;padding:0 8px;font-size:.8rem}
+main{padding:22px 26px;overflow:auto}h2{margin:0 0 16px}.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.bar input,.bar select{width:auto;min-width:200px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;cursor:pointer}.card b{font-size:1.8rem;display:block}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--mut);font-weight:600;font-size:.85rem}
+tr.r{cursor:pointer}tr.r:hover td{background:#202943}
+.st{display:inline-block;padding:2px 10px;border-radius:999px;background:#2a3350;font-size:.85rem}
+.st.s0{background:var(--warn);color:#111}
+#drawer{position:fixed;top:0;right:0;width:min(560px,100%);height:100vh;background:var(--bg2);border-left:1px solid var(--line);padding:22px;overflow:auto;transform:translateX(100%);transition:transform .2s;z-index:10}
+#drawer.open{transform:none}.kv{display:grid;grid-template-columns:140px 1fr;gap:6px 12px;margin:10px 0 16px}.kv div:nth-child(odd){color:var(--mut)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.mut{color:var(--mut)}.err{color:var(--bad);font-weight:600}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ok);color:#fff;padding:10px 18px;border-radius:999px;display:none;z-index:20}
+img.th{width:54px;height:40px;object-fit:cover;border-radius:6px}
+.days label{display:inline-flex;gap:4px;align-items:center;margin-right:10px;color:var(--fg)}.days input{width:auto}
+@media(max-width:800px){#app{grid-template-columns:1fr}aside{position:static;height:auto}}
+</style>
+</head>
+<body>
+<div id="login"><h2>Admin login</h2><form id="lf"><label>Email</label><input name="email" type="email" required autocomplete="username">
+<label>Password</label><input name="password" type="password" required autocomplete="current-password"><p class="err" id="lerr"></p>
+<button class="btn p" style="width:100%">Log in</button></form></div>
+<div id="app"><aside><h1 id="brand">Admin</h1><nav id="nav"></nav><hr style="border-color:var(--line)"><a href="#settings">⚙ Settings</a><a href="#users">👤 Users &amp; password</a><a href="../" target="_blank">🌐 Open website</a><a href="#" id="logout">⏻ Log out</a></aside><main id="main"></main></div>
+<div id="drawer"></div><div class="toast" id="toast"></div>
+<script>
+(function(){
+"use strict";
+var API="../api.php",CSRF="",APP=null,STATS=null;
+function $(s,r){return (r||document).querySelector(s)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function toast(t){var e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(function(){e.style.display="none"},2200)}
+function api(a,data,get){
+  var url=API+"?a="+a,opt={method:"POST",credentials:"same-origin",headers:{"X-CSRF":CSRF,Accept:"application/json"}};
+  if(get){opt.method="GET";Object.keys(data||{}).forEach(function(k){url+="&"+encodeURIComponent(k)+"="+encodeURIComponent(data[k])})}
+  else if(data instanceof FormData){opt.body=data}else{opt.body=JSON.stringify(data||{});opt.headers["Content-Type"]="application/json"}
+  return fetch(url,opt).then(function(r){return r.json().catch(function(){return{ok:false,error:"Server error (is PHP 7.4+ with SQLite enabled?)"}})})
+   .then(function(j){if(!j.ok){if(/log in/i.test(j.error||"")&&a!=="login"){showLogin()}throw new Error(j.error||"Error")}return j})}
+function when(t){return t?new Date(t*1000).toLocaleString():""}
+function money(v){return (+v||0).toFixed(2)+" "+((APP&&APP.currency)||"")}
+function showLogin(){$("#app").style.display="none";$("#login").style.display="block"}
+function showApp(){$("#login").style.display="none";$("#app").style.display="grid";load()}
+$("#lf").onsubmit=function(e){e.preventDefault();var f=e.target;$("#lerr").textContent="";
+  api("login",{email:f.email.value,password:f.password.value}).then(function(r){CSRF=r.csrf;showApp()}).catch(function(x){$("#lerr").textContent=x.message})};
+$("#logout").onclick=function(e){e.preventDefault();api("logout",{}).then(showLogin)};
+api("me",{},true).then(function(r){if(r.user){CSRF=r.csrf;showApp()}else showLogin()}).catch(showLogin);
+
+function load(){return api("stats",{}).then(function(r){STATS=r.stats;APP=r.app;$("#brand").textContent=(APP.brand||"Website")+" admin";nav();route()})}
+function nav(){var h="<a href='#dash'>📊 Dashboard</a>";Object.keys(STATS).forEach(function(k){var s=STATS[k];
+  h+="<a href='#c/"+k+"'>"+icon(s.kind)+" "+esc(s.label)+(s.new?"<span class=badge>"+s.new+"</span>":"")+"</a>"});$("#nav").innerHTML=h;mark()}
+function icon(k){return{content:"📝",booking:"📅",order:"🛒",submission:"📥"}[k]||"📥"}
+function mark(){document.querySelectorAll("aside a").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")===(location.hash||"#dash"))})}
+window.addEventListener("hashchange",function(){closeDrawer();route()});
+function route(){mark();var h=location.hash||"#dash";
+  if(h.indexOf("#c/")===0)return coll(h.slice(3));if(h==="#settings")return settings();if(h==="#users")return users();dash()}
+
+function dash(){var h="<h2>Dashboard</h2><div class=cards>";Object.keys(STATS).forEach(function(k){var s=STATS[k];
+  h+="<div class=card onclick=\"location.hash='#c/"+k+"'\"><span class=mut>"+icon(s.kind)+" "+esc(s.label)+"</span><b>"+s.total+"</b>"+(s.new?"<span class=badge>"+s.new+" new</span>":"<span class=mut>&nbsp;</span>")+"</div>"});
+  h+="</div><h2 style='margin-top:26px'>Next bookings</h2><div id=nb class=mut>"+(STATS.booking?"Loading...":"No booking module.")+"</div>";$("#main").innerHTML=h;
+  if(STATS.booking)api("admin_list",{c:"booking"}).then(function(r){var now=new Date().toISOString().slice(0,10);
+    var up=r.items.filter(function(b){return (b.date||"")>=now&&!/cancel/i.test(b.status)}).sort(function(a,b){return (a.date+a.time).localeCompare(b.date+b.time)}).slice(0,10);
+    $("#nb").innerHTML=up.length?table("booking",up):"No upcoming bookings."})}
+
+function cols(c){var col=APP.collections[c],f=(col.fields||[]).filter(function(x){return x.type!=="textarea"&&x.type!=="file"&&x.type!=="hidden"}).slice(0,4).map(function(x){return x.k});
+  if(c==="booking")f=["date","time","service"].concat(f.slice(0,2));if(c==="order")f=["name","phone","total"];return f}
+function table(c,items){var col=APP.collections[c],kind=col.kind,ks=cols(c),st=col.statuses||[];
+  var h="<table><tr>"+(kind!=="content"?"<th>Ref</th>":"")+ks.map(function(k){return"<th>"+esc(label(c,k))+"</th>"}).join("")+(kind!=="content"?"<th>Status</th><th>Received</th>":"<th>Updated</th>")+"</tr>";
+  items.forEach(function(it){h+="<tr class=r data-id='"+it.id+"' data-c='"+c+"'>"+(kind!=="content"?"<td>"+esc(it.ref||"")+"</td>":"")+ks.map(function(k){var v=it[k];
+    if(k==="image"&&v)return"<td><img class=th src='../"+esc(v)+"'></td>";if(k==="total")v=money(v);if(typeof v==="boolean")v=v?"✔":"–";return"<td>"+esc(v)+"</td>"}).join("")+
+    (kind!=="content"?"<td><span class='st"+(it.status===st[0]?" s0":"")+"'>"+esc(it.status)+"</span></td><td>"+when(it.created)+"</td>":"<td>"+when(it.updated)+"</td>")+"</tr>"});
+  return h+"</table>"}
+function label(c,k){var f=(APP.collections[c].fields||[]).filter(function(x){return x.k===k})[0];return f?(f.label||k):k.charAt(0).toUpperCase()+k.slice(1)}
+
+var CUR=null;
+function coll(c){var col=APP.collections[c];if(!col){dash();return}CUR=c;
+  $("#main").innerHTML="<h2>"+esc(col.label)+"</h2><div class=bar><input id=q placeholder='Search...'>"+
+   (col.kind!=="content"?"<select id=sf><option value=''>All statuses</option>"+(col.statuses||[]).map(function(s){return"<option>"+esc(s)+"</option>"}).join("")+"</select>":"")+
+   (col.kind==="content"||col.kind==="booking"?"<button class='btn p' id=add>+ Add</button>":"")+"<a class=btn id=exp>⬇ Export CSV (Excel)</a></div><div id=list class=mut>Loading...</div>";
+  $("#exp").href=API+"?a=admin_export&c="+c;
+  var q=$("#q"),sf=$("#sf");function go(){api("admin_list",{c:c,q:q.value,status:sf?sf.value:""}).then(function(r){$("#list").innerHTML=r.items.length?table(c,r.items):"<p class=mut>Nothing yet.</p>"})}
+  q.oninput=function(){clearTimeout(q._t);q._t=setTimeout(go,300)};if(sf)sf.onchange=go;if($("#add"))$("#add").onclick=function(){edit(c,null)};go()}
+document.addEventListener("click",function(e){var tr=e.target.closest("tr.r");if(tr){api("admin_get",{id:tr.getAttribute("data-id")}).then(function(r){var col=APP.collections[r.c];
+  if(col.kind==="content")edit(r.c,r.item);else detail(r.c,r.item)})}});
+function closeDrawer(){$("#drawer").classList.remove("open")}
+function drawer(h){var d=$("#drawer");d.innerHTML="<button class=btn style='float:right' id=dx>✕</button>"+h;d.classList.add("open");$("#dx").onclick=closeDrawer;return d}
+function fileLink(v){if(typeof v!=="string")return esc(v);if(v.indexOf("private:")===0)return"<a href='"+API+"?a=file&n="+encodeURIComponent(v.slice(8))+"'>⬇ Download file</a>";
+  if(/^uploads\//.test(v))return"<a href='../"+esc(v)+"' target=_blank>"+esc(v)+"</a>";return esc(v).replace(/\n/g,"<br>")}
+
+function detail(c,it){var col=APP.collections[c],st=col.statuses||[];
+  var skip={id:1,ref:1,status:1,created:1,updated:1,items:1,customer_note:1,admin_note:1},kv="";
+  Object.keys(it).forEach(function(k){if(skip[k])return;var v=it[k];if(k==="total"||k==="subtotal"||k==="delivery")v=money(v);kv+="<div>"+esc(label(c,k))+"</div><div>"+(k==="total"||k==="subtotal"||k==="delivery"?esc(v):fileLink(v))+"</div>"});
+  var items=it.items&&it.items.length?"<table><tr><th>Item</th><th>Qty</th><th>Sum</th></tr>"+it.items.map(function(l){return"<tr><td>"+esc(l.name)+"</td><td>"+l.qty+"</td><td>"+money(l.sum)+"</td></tr>"}).join("")+"</table>":"";
+  var d=drawer("<h2>"+esc(col.label)+" "+esc(it.ref||"")+"</h2><p class=mut>Received "+when(it.created)+"</p>"+items+"<div class=kv>"+kv+"</div>"+
+   (c==="booking"?"<label>Date</label><input id=bd type=date value='"+esc(it.date||"")+"'><label>Time</label><input id=bt value='"+esc(it.time||"")+"'>":"")+
+   "<label>Status</label><select id=ds>"+st.map(function(s){return"<option"+(s===it.status?" selected":"")+">"+esc(s)+"</option>"}).join("")+"</select>"+
+   "<label>Message to the customer (shown on Track page)</label><textarea id=dn>"+esc(it.customer_note||"")+"</textarea>"+
+   "<label>Internal note (only you)</label><textarea id=an>"+esc(it.admin_note||"")+"</textarea>"+
+   (it.email?"<label style='display:flex;gap:8px;align-items:center;color:var(--fg)'><input id=tc type=checkbox style='width:auto'> E-mail the status change to "+esc(it.email)+"</label>":"")+
+   "<div class=row><button class='btn p' id=sv>Save</button>"+(it.email?"<a class=btn href='mailto:"+esc(it.email)+"?subject="+encodeURIComponent((it.ref||"")+" - "+(APP.brand||""))+"'>✉ Reply by e-mail</a>":"")+
+   (it.phone?"<a class=btn target=_blank href='https://wa.me/"+String(it.phone).replace(/[^0-9]/g,"")+"'>WhatsApp</a>":"")+"<button class='btn bad' id=dl>Delete</button></div>");
+  $("#sv",d).onclick=function(){var o={c:c,id:it.id,status:$("#ds",d).value,customer_note:$("#dn",d).value,admin_note:$("#an",d).value,tell_customer:$("#tc",d)&&$("#tc",d).checked?1:0};
+    if(c==="booking"){o.date=$("#bd",d).value;o.time=$("#bt",d).value}
+    api("admin_save",o).then(function(){toast("Saved");closeDrawer();refresh()}).catch(function(x){alert(x.message)})};
+  $("#dl",d).onclick=function(){if(confirm("Delete this for ever?"))api("admin_delete",{id:it.id}).then(function(){toast("Deleted");closeDrawer();refresh()})}}
+function refresh(){api("stats",{}).then(function(r){STATS=r.stats;nav();route()})}
+
+function edit(c,it){var col=APP.collections[c],isNew=!it;it=it||{};
+  var h="<h2>"+(isNew?"Add ":"Edit ")+esc(col.label)+"</h2><form id=ef>";
+  (col.fields||[]).forEach(function(f){var v=it[f.k];if(v==null)v=f.type==="bool"?true:"";
+    h+="<label>"+esc(f.label||f.k)+(f.req?" *":"")+"</label>";
+    if(f.type==="textarea")h+="<textarea name='"+f.k+"' rows="+(f.k==="body"?12:5)+">"+esc(v)+"</textarea>";
+    else if(f.type==="bool")h+="<select name='"+f.k+"'><option value=1"+(v?" selected":"")+">Yes</option><option value=0"+(v?"":" selected")+">No</option></select>";
+    else if(f.type==="select")h+="<select name='"+f.k+"'>"+(f.options||[]).map(function(o){return"<option"+(o==v?" selected":"")+">"+esc(o)+"</option>"}).join("")+"</select>";
+    else if(f.type==="image")h+=(v?"<img src='../"+esc(v)+"' style='max-width:100%;border-radius:8px;display:block;margin-bottom:6px'>":"")+"<input type=hidden name='"+f.k+"' value='"+esc(v)+"'><input type=file accept='image/*' data-img='"+f.k+"'>";
+    else h+="<input name='"+f.k+"' type='"+({number:"number",date:"date",email:"email"}[f.type]||"text")+"' step=any value='"+esc(v)+"'>"});
+  if(c==="booking"&&isNew)h+="<label>Date *</label><input name=date type=date required><label>Time * (e.g. 10:30)</label><input name=time required><label>Service</label><input name=service>";
+  h+="<p class=err id=ee></p><div class=row><button class='btn p'>Save</button>"+(isNew?"":"<button type=button class='btn bad' id=dl>Delete</button>")+"</div></form>";
+  var d=drawer(h);
+  d.querySelectorAll("[data-img]").forEach(function(inp){inp.onchange=function(){var fd=new FormData();fd.append("image",inp.files[0]);
+    api("upload_image",fd).then(function(r){d.querySelector("input[name='"+inp.getAttribute("data-img")+"']").value=r.path;toast("Picture uploaded")}).catch(function(x){alert(x.message)})}});
+  $("#ef",d).onsubmit=function(e){e.preventDefault();var o={c:c};if(!isNew)o.id=it.id;new FormData(e.target).forEach(function(v,k){o[k]=v});
+    api("admin_save",o).then(function(){toast("Saved");closeDrawer();refresh()}).catch(function(x){$("#ee",d).textContent=x.message})};
+  if($("#dl",d))$("#dl",d).onclick=function(){if(confirm("Delete?"))api("admin_delete",{id:it.id}).then(function(){toast("Deleted");closeDrawer();refresh()})}}
+
+function settings(){api("settings_get",{}).then(function(s){var b=s.booking||{},dn=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  var h="<h2>Settings</h2><div style='max-width:640px'><label>Send new requests / orders / bookings to (e-mail)</label><input id=ne value='"+esc(s.notify_email||"")+"'>";
+  if(APP.collections.order)h+="<label>Payment note (shown in the cart)</label><textarea id=pn>"+esc(s.payment_note||"")+"</textarea><label>Delivery fee</label><input id=df type=number step=any value='"+esc(s.delivery_fee||0)+"'>";
+  if(APP.collections.booking){h+="<h3 style='margin-top:24px'>Bookings</h3><label>Services (one per line: name | minutes | price)</label><textarea id=sv>"+esc((b.services||[]).map(function(x){return x.name+" | "+(x.minutes||30)+(x.price?" | "+x.price:"")}).join("\n"))+"</textarea>"+
+    "<label>Open days</label><div class=days>"+dn.map(function(n,i){return"<label><input type=checkbox value="+i+((b.days||[]).indexOf(i)>=0?" checked":"")+"> "+n+"</label>"}).join("")+"</div>"+
+    "<div style='display:grid;grid-template-columns:1fr 1fr;gap:10px'><div><label>Opens</label><input id=bo value='"+esc(b.open)+"'></div><div><label>Closes</label><input id=bc value='"+esc(b.close)+"'></div>"+
+    "<div><label>Time step (minutes)</label><input id=bs type=number value='"+esc(b.slot)+"'></div><div><label>Customers at the same time</label><input id=bp type=number value='"+esc(b.capacity)+"'></div>"+
+    "<div><label>Book up to … days ahead</label><input id=ba type=number value='"+esc(b.days_ahead)+"'></div><div><label>Minimum notice (hours)</label><input id=bn type=number step=any value='"+esc(b.min_notice_hours)+"'></div></div>"+
+    "<label>Closed dates (holidays), comma separated YYYY-MM-DD</label><input id=bx value='"+esc((b.closed_dates||[]).join(", "))+"'>"}
+  h+="<div class=row><button class='btn p' id=ss>Save settings</button></div><p class=mut>Tip: e-mails are sent by your hosting. If they do not arrive, check the spam folder or ask the hosting to enable PHP mail.</p></div>";
+  $("#main").innerHTML=h;
+  $("#ss").onclick=function(){var o={notify_email:$("#ne").value};if($("#pn")){o.payment_note=$("#pn").value;o.delivery_fee=$("#df").value}
+    if($("#sv")){o.booking={services:$("#sv").value.split("\n").map(function(l){var p=l.split("|").map(function(x){return x.trim()});return{name:p[0],minutes:+p[1]||30,price:p[2]||""}}).filter(function(x){return x.name}),
+      days:[].slice.call(document.querySelectorAll(".days input:checked")).map(function(x){return+x.value}),open:$("#bo").value,close:$("#bc").value,slot:$("#bs").value,capacity:$("#bp").value,
+      days_ahead:$("#ba").value,min_notice_hours:$("#bn").value,closed_dates:$("#bx").value.split(",").map(function(x){return x.trim()}).filter(Boolean)}}
+    api("settings_save",o).then(function(){toast("Settings saved")}).catch(function(x){alert(x.message)})}})}
+
+function users(){api("users",{}).then(function(r){
+  $("#main").innerHTML="<h2>Users &amp; password</h2><div style='max-width:520px'><h3>Change my password</h3><label>Current password</label><input id=op type=password><label>New password (8+ characters)</label><input id=np type=password><div class=row><button class='btn p' id=cp>Change password</button></div>"+
+   "<h3 style='margin-top:26px'>Staff users</h3><table><tr><th>Email</th><th>Role</th><th></th></tr>"+r.users.map(function(u){return"<tr><td>"+esc(u.email)+"</td><td>"+esc(u.role)+"</td><td>"+(u.role!=="admin"?"<button class='btn bad' data-rm='"+u.id+"'>Remove</button>":"")+"</td></tr>"}).join("")+"</table>"+
+   "<label>New staff e-mail</label><input id=ue type=email><label>Password</label><input id=up type=password><div class=row><button class=btn id=au>Add staff user</button></div></div>";
+  $("#cp").onclick=function(){api("password",{old:$("#op").value,new:$("#np").value}).then(function(){toast("Password changed")}).catch(function(x){alert(x.message)})};
+  $("#au").onclick=function(){api("users",{add_email:$("#ue").value,add_password:$("#up").value}).then(function(){toast("User added");users()}).catch(function(x){alert(x.message)})};
+  document.querySelectorAll("[data-rm]").forEach(function(b){b.onclick=function(){api("users",{remove_id:b.getAttribute("data-rm")}).then(users)}})})}
+})();
+</script>
+</body>
+</html>
